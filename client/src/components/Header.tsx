@@ -37,37 +37,37 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
     return (
         <header className="header">
-            <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div className="container header-inner">
                 {/* Brand Logo */}
                 <a
                     href="#"
+                    className="header-brand"
                     onClick={(e) => {
                         e.preventDefault();
                         if (viewingDashboard) onToggleDashboard();
                         if (viewingAdminDashboard) onToggleAdminDashboard();
                         if (viewingCustomerDashboard) onToggleCustomerDashboard();
                     }}
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}
                 >
-                    <img 
-                        src="/logo.png" 
-                        alt="Nation Market Hub Logo" 
-                        style={{ height: '42px', width: 'auto', objectFit: 'contain' }} 
+                    <img
+                        src="/logo.png"
+                        alt="Nation Market Hub Logo"
+                        className="header-brand-logo"
                     />
-                    <div>
-                        <h1 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.2 }}>
+                    <div className="header-brand-text">
+                        <h1 className="header-brand-title">
                             Nation Market <span className="gradient-text">Hub</span>
                         </h1>
-                        <span style={{ fontSize: '0.7rem', color: '#64748b', letterSpacing: '0.5px', fontWeight: 700 }}>
+                        <span className="header-brand-subtitle">
                             SERVICE MARKETPLACE
                         </span>
                     </div>
                 </a>
 
                 {/* Right Side Navigation */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className="header-actions">
                     {currentAdmin ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div className="header-actions">
                             <button
                                 className="btn-secondary"
                                 onClick={onToggleAdminDashboard}
@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
                             </button>
                         </div>
                     ) : currentProvider ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div className="header-actions">
                             <button
                                 className="btn-secondary"
                                 onClick={onToggleDashboard}
@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
                             </button>
                         </div>
                     ) : currentCustomer ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div className="header-actions">
                             <button
                                 className="btn-secondary"
                                 onClick={onToggleCustomerDashboard}
@@ -124,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({
                             </button>
                         </div>
                     ) : (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div className="header-actions">
                             <button
                                 className="btn-secondary"
                                 onClick={onOpenLoginModal}

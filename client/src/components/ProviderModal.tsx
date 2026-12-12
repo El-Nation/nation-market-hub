@@ -132,25 +132,25 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
 
                 {mode === 'profile' && (
                     <div>
-                        <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', marginBottom: '1.5rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center', marginBottom: '1.5rem' }}>
                             <img
                                 src={provider.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                                 alt={provider.full_name}
                                 onError={(e) => {
                                     (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80';
                                 }}
-                                style={{ width: '80px', height: '80px', borderRadius: '16px', objectFit: 'cover', border: '1px solid #e2e8f0' }}
+                                style={{ width: '80px', height: '80px', borderRadius: '16px', objectFit: 'cover', border: '1px solid #e2e8f0', flexShrink: 0 }}
                             />
-                            <div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>{provider.business_name || provider.full_name}</h2>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', background: '#fef3c7', color: '#b45309', padding: '0.2rem 0.6rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700 }}>
+                            <div style={{ minWidth: 0, flex: '1 1 200px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>{provider.business_name || provider.full_name}</h2>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', background: '#fef3c7', color: '#b45309', padding: '0.2rem 0.6rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, flexShrink: 0 }}>
                                         <Star size={14} fill="#d97706" color="#d97706" />
                                         {currentRating}
                                     </div>
                                 </div>
                                 <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Category: {provider.category_name}</p>
-                                <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem', fontSize: '0.85rem', color: '#475569' }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', marginTop: '0.5rem', fontSize: '0.85rem', color: '#475569' }}>
                                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                                         <MapPin size={14} style={{ color: '#0284c7' }} />
                                         {provider.location}
@@ -271,7 +271,7 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
                             </div>
                         )}
 
-                        <div style={{ display: 'flex', gap: '0.75rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                             <button
                                 className="btn-secondary"
                                 style={{ flex: 1, padding: '0.8rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
@@ -311,7 +311,7 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
                         <form onSubmit={handleReviewSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.4rem', fontWeight: 600 }}>Select Rating *</label>
-                                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                                     {[1, 2, 3, 4, 5].map((star) => (
                                         <button
                                             key={star}
@@ -359,7 +359,7 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
                                 />
                             </div>
 
-                            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.5rem' }}>
                                 <button type="button" className="btn-secondary" style={{ flex: 1, padding: '0.8rem' }} onClick={() => setMode('profile')}>
                                     Cancel
                                 </button>
@@ -401,7 +401,7 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
                                 />
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="form-grid-2">
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.3rem', fontWeight: 600 }}>Phone Number *</label>
                                     <input
@@ -449,7 +449,7 @@ export const ProviderModal: React.FC<ProviderModalProps> = ({ provider, initialM
                                 />
                             </div>
 
-                            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.5rem' }}>
                                 <button type="button" className="btn-secondary" style={{ flex: 1, padding: '0.8rem' }} onClick={() => setMode('profile')}>
                                     Back to Profile
                                 </button>

@@ -215,12 +215,12 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
     };
 
     return (
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem', width: '100%' }}>
+        <div className="dashboard-container">
             {/* Header Profile Section */}
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1.75rem', marginBottom: '2rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+            <div className="dashboard-header-card">
+                <div className="dashboard-profile-row">
                     {/* Interactive Profile Picture / Avatar */}
-                    <div style={{ position: 'relative' }}>
+                    <div style={{ position: 'relative', flexShrink: 0 }}>
                         <div
                             onClick={() => setIsAvatarModalOpen(true)}
                             title="Click to update profile picture"
@@ -276,22 +276,22 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
                         </button>
                     </div>
 
-                    <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>{currentCustomer.full_name}</h1>
-                            <span style={{ background: '#e0f2fe', color: '#0284c7', padding: '0.15rem 0.6rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700 }}>
+                    <div className="dashboard-profile-text">
+                        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                            <h1 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.5rem)', fontWeight: 800, color: '#0f172a', margin: 0, wordBreak: 'break-word' }}>{currentCustomer.full_name}</h1>
+                            <span style={{ background: '#e0f2fe', color: '#0284c7', padding: '0.15rem 0.6rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
                                 Verified Customer
                             </span>
                         </div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginTop: '0.5rem', color: '#64748b', fontSize: '0.88rem' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Mail size={15} style={{ color: '#0284c7' }} /> {currentCustomer.email}</span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Phone size={15} style={{ color: '#0284c7' }} /> {currentCustomer.phone}</span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><MapPin size={15} style={{ color: '#0284c7' }} /> {currentCustomer.location || 'Benin City'}</span>
+                        <div className="dashboard-profile-meta">
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}><Mail size={15} style={{ color: '#0284c7', flexShrink: 0 }} /> {currentCustomer.email}</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}><Phone size={15} style={{ color: '#0284c7', flexShrink: 0 }} /> {currentCustomer.phone}</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}><MapPin size={15} style={{ color: '#0284c7', flexShrink: 0 }} /> {currentCustomer.location || 'Benin City'}</span>
                         </div>
                     </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                <div className="dashboard-actions">
                     <NotificationBell userType="customer" userId={currentCustomer.email} />
                     <button
                         onClick={() => setIsSecurityModalOpen(true)}
@@ -319,7 +319,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
             </div>
 
             {/* Summary Statistics */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
+            <div className="dashboard-stats-grid">
                 <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '1.25rem', borderRadius: '14px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
                     <p style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600, marginBottom: '0.25rem' }}>Total Service Requests</p>
                     <h3 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>{counts.total}</h3>
@@ -339,12 +339,12 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
             </div>
 
             {/* Request Inbox Table / Cards */}
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+            <div className="dashboard-section-card">
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>My Service Requests & Inquiries</h2>
 
                     {/* Filter Tabs */}
-                    <div style={{ display: 'flex', gap: '0.5rem', background: '#f8fafc', padding: '0.25rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <div className="filter-tabs">
                         {['all', 'pending', 'contacted', 'completed'].map((st) => (
                             <button
                                 key={st}
@@ -406,23 +406,23 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
                                 }}
                             >
                                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0, flex: '1 1 220px' }}>
                                         {enquiry.provider_avatar ? (
                                             <img
                                                 src={enquiry.provider_avatar}
                                                 alt={enquiry.business_name || 'Provider'}
-                                                style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }}
+                                                style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
                                             />
                                         ) : (
-                                            <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#e0f2fe', color: '#0369a1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.1rem' }}>
+                                            <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#e0f2fe', color: '#0369a1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.1rem', flexShrink: 0 }}>
                                                 {enquiry.business_name ? enquiry.business_name.charAt(0) : 'P'}
                                             </div>
                                         )}
-                                        <div>
-                                            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                                        <div style={{ minWidth: 0, flex: 1 }}>
+                                            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: 0, wordBreak: 'break-word' }}>
                                                 {enquiry.business_name || enquiry.provider_name || 'Service Provider'}
                                             </h3>
-                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', color: '#64748b', fontSize: '0.82rem', marginTop: '0.2rem' }}>
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem 0.75rem', color: '#64748b', fontSize: '0.82rem', marginTop: '0.2rem' }}>
                                                 {enquiry.category_name && (
                                                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                                                         <Tag size={13} style={{ color: '#0284c7' }} /> {enquiry.category_name}
@@ -441,17 +441,17 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
                                     <div>{getStatusBadge(enquiry.status)}</div>
                                 </div>
 
-                                <div style={{ background: '#f8fafc', border: '1px solid #f1f5f9', padding: '1rem', borderRadius: '10px', fontSize: '0.9rem', color: '#334155' }}>
+                                <div style={{ background: '#f8fafc', border: '1px solid #f1f5f9', padding: '1rem', borderRadius: '10px', fontSize: '0.9rem', color: '#334155', overflowWrap: 'anywhere' }}>
                                     <strong style={{ display: 'block', color: '#0f172a', marginBottom: '0.25rem', fontSize: '0.85rem' }}>Requested Work / Description:</strong>
                                     {enquiry.service_description}
                                 </div>
 
-                                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', paddingTop: '0.5rem', borderTop: '1px solid #f1f5f9' }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem 1rem', paddingTop: '0.5rem', borderTop: '1px solid #f1f5f9' }}>
                                     <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
                                         Provider Contact: <strong style={{ color: '#0f172a' }}>{enquiry.provider_phone || 'N/A'}</strong>
                                     </div>
 
-                                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                    <div className="enquiry-actions">
                                         <button
                                             onClick={() => setChatModalState({
                                                 isOpen: true,
@@ -504,7 +504,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
             {/* Profile Avatar Update Modal */}
             {isAvatarModalOpen && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-                    <div style={{ width: '100%', maxWidth: '440px', background: '#ffffff', borderRadius: '16px', padding: '1.75rem', border: '1px solid #cbd5e1', position: 'relative', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
+                    <div className="modal-content" style={{ width: '100%', maxWidth: '440px', maxHeight: '90dvh', overflowY: 'auto', background: '#ffffff', borderRadius: '16px', border: '1px solid #cbd5e1', position: 'relative', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
                         <button
                             onClick={() => setIsAvatarModalOpen(false)}
                             style={{ position: 'absolute', top: '1rem', right: '1rem', background: '#f1f5f9', border: 'none', color: '#475569', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
@@ -586,7 +586,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ customer, 
                         </div>
 
                         {/* Action buttons */}
-                        <div style={{ display: 'flex', gap: '0.75rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                             {inputAvatarUrl && (
                                 <button
                                     onClick={() => setInputAvatarUrl('')}

@@ -20,12 +20,12 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onViewProf
                     }}
                     style={{ width: '60px', height: '60px', borderRadius: '12px', objectFit: 'cover', border: '1px solid #e2e8f0' }}
                 />
-                <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', wordBreak: 'break-word' }}>
                             {provider.business_name || provider.full_name}
                         </h3>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: '#fef3c7', color: '#b45309', padding: '0.2rem 0.5rem', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: '#fef3c7', color: '#b45309', padding: '0.2rem 0.5rem', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
                             <Star size={14} fill="#d97706" color="#d97706" />
                             {provider.rating}
                             <span style={{ fontWeight: 500, color: '#92400e', fontSize: '0.75rem', marginLeft: '0.15rem' }}>
@@ -36,7 +36,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onViewProf
                     {provider.business_name && (
                         <p style={{ fontSize: '0.85rem', color: '#64748b' }}>By {provider.full_name}</p>
                     )}
-                    <div style={{ display: 'flex', gap: '1rem', marginTop: '0.4rem', fontSize: '0.8rem', color: '#475569' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', marginTop: '0.4rem', fontSize: '0.8rem', color: '#475569' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             <MapPin size={14} style={{ color: '#0284c7' }} />
                             {provider.location}

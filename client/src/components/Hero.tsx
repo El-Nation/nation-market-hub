@@ -39,12 +39,12 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                         />
                     </div>
 
-                    <div className="search-input-wrapper" style={{ borderLeft: '1px solid #e2e8f0', maxWidth: '180px' }}>
-                        <MapPin size={20} style={{ color: '#0284c7' }} />
+                    <div className="search-input-wrapper search-location-wrapper">
+                        <MapPin size={20} style={{ color: '#0284c7', flexShrink: 0 }} />
                         <span style={{ color: '#475569', fontSize: '0.9rem', fontWeight: 600 }}>Benin City</span>
                     </div>
 
-                    <button type="submit" className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '14px', padding: '0.8rem 1.5rem' }}>
+                    <button type="submit" className="btn-primary search-submit-btn">
                         Search
                         <ArrowRight size={18} />
                     </button>

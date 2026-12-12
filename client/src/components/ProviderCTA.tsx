@@ -20,7 +20,7 @@ export const ProviderCTA: React.FC<ProviderCTAProps> = ({ onOpenRegisterModal })
                     <p style={{ color: '#475569', fontSize: '1rem', maxWidth: '640px', lineHeight: 1.5 }}>
                         Join hundreds of verified service providers receiving direct client enquiries daily across Benin City. Zero upfront listing fees.
                     </p>
-                    <div style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: '0.875rem', color: '#334155', fontWeight: 600 }}>
+                    <div className="provider-cta-badges">
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                             <ShieldCheck size={18} style={{ color: '#10b981' }} />
                             Free Provider Listing
@@ -36,9 +36,9 @@ export const ProviderCTA: React.FC<ProviderCTAProps> = ({ onOpenRegisterModal })
                     <button
                         className="btn-primary"
                         onClick={onOpenRegisterModal}
-                        style={{ padding: '0.9rem 1.8rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap' }}
+                        style={{ padding: '0.9rem 1.5rem', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', maxWidth: '100%' }}
                     >
-                        <UserCheck size={20} />
+                        <UserCheck size={20} style={{ flexShrink: 0 }} />
                         Register as a Service Provider
                     </button>
                 </div>

@@ -82,7 +82,7 @@ export const ProviderSearch: React.FC<ProviderSearchProps> = ({ initialSearchTer
 
             {/* Search Filter Controls */}
             <div className="glass-panel" style={{ padding: '1.25rem', marginBottom: '2.5rem', background: '#ffffff', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-                <form onSubmit={handleSearchSubmit} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr auto', gap: '0.85rem', alignItems: 'center' }}>
+                <form onSubmit={handleSearchSubmit} className="provider-search-form">
                     {/* Keyword search input */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
                         <Search size={18} style={{ color: '#0284c7' }} />
@@ -193,7 +193,7 @@ export const ProviderSearch: React.FC<ProviderSearchProps> = ({ initialSearchTer
                     </button>
                 </div>
             ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, ), 1fr))', gap: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
                     {providers.map((provider) => (
                         <ProviderCard
                             key={provider.id}

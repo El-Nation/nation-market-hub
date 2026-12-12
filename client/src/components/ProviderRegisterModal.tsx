@@ -127,7 +127,7 @@ export const ProviderRegisterModal: React.FC<ProviderRegisterModalProps> = ({ is
                         )}
 
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="form-grid-2">
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.3rem', fontWeight: 600 }}>Full Name *</label>
                                     <input
@@ -151,7 +151,7 @@ export const ProviderRegisterModal: React.FC<ProviderRegisterModalProps> = ({ is
                                 </div>
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="form-grid-2">
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.3rem', fontWeight: 600 }}>Email Address *</label>
                                     <input
@@ -177,7 +177,7 @@ export const ProviderRegisterModal: React.FC<ProviderRegisterModalProps> = ({ is
                                 </div>
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="form-grid-2">
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.3rem', fontWeight: 600 }}>Phone Number *</label>
                                     <input
@@ -217,7 +217,7 @@ export const ProviderRegisterModal: React.FC<ProviderRegisterModalProps> = ({ is
                                 />
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="form-grid-2">
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#334155', marginBottom: '0.3rem', fontWeight: 600 }}>Years of Experience</label>
                                     <input

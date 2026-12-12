@@ -89,6 +89,8 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '1rem',
           alignItems: 'center',
           justifyContent: 'space-between',
           paddingBottom: '0.75rem',
@@ -125,7 +127,7 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
       </div>
 
       {/* Top Stat Cards Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, ), 1fr))', gap: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
         {/* Card 1: Total Enquiries */}
         <div
           style={{
@@ -292,7 +294,7 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           {/* Completed */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#16a34a' }}>
                 <CheckCircle size={16} /> Completed Jobs
               </span>
@@ -313,7 +315,7 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
 
           {/* Contacted / Accepted */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0284c7' }}>
                 <Clock size={16} /> In Progress / Accepted
               </span>
@@ -334,7 +336,7 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
 
           {/* Pending */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#d97706' }}>
                 <Clock size={16} /> Pending Action
               </span>
@@ -355,7 +357,7 @@ export const ProviderAnalytics: React.FC<ProviderAnalyticsProps> = ({ providerId
 
           {/* Cancelled */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#ef4444' }}>
                 <XCircle size={16} /> Cancelled
               </span>

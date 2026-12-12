@@ -139,11 +139,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
     };
 
     return (
-        <div style={{ background: '#f8fafc', minHeight: 'calc(100vh - 70px)', padding: '2rem 1rem' }}>
-            <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+        <div style={{ background: '#f8fafc', minHeight: 'calc(100vh - 70px)' }}>
+            <div className="dashboard-container">
                 {/* Admin Header Banner */}
-                <div className="glass-panel" style={{ padding: '1.75rem', borderRadius: '16px', background: '#ffffff', border: '1px solid #cbd5e1', marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className="glass-panel dashboard-header-card">
+                    <div className="dashboard-profile-row">
                         {/* Interactive Admin Avatar */}
                         <div
                             style={{ position: 'relative', cursor: 'pointer' }}
@@ -181,17 +181,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                             </div>
                         </div>
                         <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>Platform Moderation Dashboard</h1>
+                            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <h1 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.5rem)', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>Platform Moderation Dashboard</h1>
                                 <span style={{ background: '#dcfce7', color: '#15803d', fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '12px' }}>
                                     {admin.role}
                                 </span>
                             </div>
-                            <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Welcome back, {admin.name} ({adminEmail})</p>
+                            <p style={{ color: '#64748b', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>Welcome back, {admin.name} ({adminEmail})</p>
                         </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <div className="dashboard-actions">
                         {/* Admin Platform-Wide Notification Center */}
                         <NotificationBell userType="admin" userId="admin" />
 
@@ -211,7 +211,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                 </div>
 
                 {/* Platform Summary Stats */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+                <div className="dashboard-stats-grid" style={{ marginBottom: '1.25rem' }}>
                     <div className="glass-panel" style={{ padding: '1.25rem', background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                             <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Total Customers</span>
@@ -248,7 +248,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                 <div className="glass-panel" style={{ padding: '1.25rem', background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', marginBottom: '2rem' }}>
                     <div style={{ marginBottom: '1.25rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                         <span style={{ fontSize: '1rem', color: '#0f172a', fontWeight: 800 }}>Platform Requests & Quality</span>
-                        <div style={{ display: 'flex', gap: '1rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', background: '#f8fafc', padding: '0.25rem 0.65rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                                 <Star size={14} style={{ color: '#eab308' }} fill="#eab308" />
                                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a' }}>{stats.overall_rating} Avg</span>
@@ -287,7 +287,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                 </div>
 
                 {/* Moderation Controls Header & Filter Tabs */}
-                <div className="glass-panel" style={{ padding: '1.5rem', background: '#ffffff', borderRadius: '16px', border: '1px solid #cbd5e1' }}>
+                <div className="glass-panel dashboard-section-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
                         <div>
                             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>Provider Application Queue</h3>
@@ -295,7 +295,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                         </div>
 
                         {/* Status Filter Tabs */}
-                        <div style={{ display: 'flex', gap: '0.5rem', background: '#f1f5f9', padding: '0.25rem', borderRadius: '10px' }}>
+                        <div className="filter-tabs">
                             {[
                                 { key: 'all', label: 'All' },
                                 { key: 'pending', label: 'Pending' },
@@ -353,7 +353,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
                                     {providers.map((p) => (
                                         <tr key={p.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
                                             <td style={{ padding: '0.85rem 1rem' }}>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                                <div className="dashboard-actions">
                                                     <img
                                                         src={p.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                                                         alt={p.full_name}
@@ -447,7 +447,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ admin, onLogout 
 
             {/* Provider Performance Overview */}
             <div className="glass-panel" style={{ marginTop: '2rem', overflow: 'hidden' }}>
-                <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc' }}>
+                <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc' }}>
                     <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>Provider Performance Overview</h3>
                 </div>
                 {loading ? (

@@ -22,7 +22,9 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userType, us
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mobileTop, setMobileTop] = useState<number | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   
   const lastSeenMaxIdRef = useRef<number>(0);
   const isInitialLoadRef = useRef<boolean>(true);
@@ -219,7 +221,17 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userType, us
     <div style={{ position: 'relative' }} ref={popoverRef}>
       {/* Bell Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        ref={buttonRef}
+        onClick={() => {
+          if (!isOpen && typeof window !== 'undefined' && window.innerWidth <= 640 && buttonRef.current) {
+            const rect = buttonRef.current.getBoundingClientRect();
+            const availableTop = Math.min(Math.max(rect.bottom + 8, 64), Math.max(64, window.innerHeight - 260));
+            setMobileTop(availableTop);
+          } else {
+            setMobileTop(null);
+          }
+          setIsOpen(!isOpen);
+        }}
         style={{
           position: 'relative',
           background: '#f1f5f9',
@@ -268,14 +280,18 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userType, us
           className="notification-dropdown"
           style={{
             position: 'absolute',
+            top: mobileTop !== null ? `${mobileTop}px` : undefined,
+            maxHeight: mobileTop !== null ? `calc(100dvh - ${mobileTop + 16}px)` : undefined,
             width: '360px',
-            maxWidth: '90vw',
+            maxWidth: 'calc(100vw - 1.5rem)',
             backgroundColor: '#ffffff',
             borderRadius: '16px',
             boxShadow: '0 12px 36px rgba(0, 0, 0, 0.18)',
             border: '1px solid #e2e8f0',
             zIndex: 99999,
             overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
             fontFamily: 'Inter, system-ui, sans-serif',
           }}
         >

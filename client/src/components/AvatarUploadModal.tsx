@@ -135,6 +135,7 @@ export const AvatarUploadModal: React.FC<AvatarUploadModalProps> = ({
           borderRadius: '20px',
           width: '100%',
           maxWidth: '560px',
+          maxHeight: '90dvh',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           overflow: 'hidden',
           display: 'flex',
@@ -177,15 +178,16 @@ export const AvatarUploadModal: React.FC<AvatarUploadModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1.15rem', overflowY: 'auto', flex: 1 }}>
           {/* Avatar Preview Card */}
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              gap: '1.25rem',
+              gap: '1rem',
               background: '#f8fafc',
-              padding: '1.25rem',
+              padding: '1rem',
               borderRadius: '16px',
               border: '1px solid #e2e8f0',
             }}
@@ -235,7 +237,8 @@ export const AvatarUploadModal: React.FC<AvatarUploadModalProps> = ({
           <div
             style={{
               display: 'flex',
-              gap: '0.5rem',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
               background: '#f1f5f9',
               padding: '0.35rem',
               borderRadius: '12px',
@@ -319,8 +322,8 @@ export const AvatarUploadModal: React.FC<AvatarUploadModalProps> = ({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '0.85rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))',
+                gap: '0.75rem',
                 maxHeight: '230px',
                 overflowY: 'auto',
                 paddingRight: '0.25rem',

@@ -86,7 +86,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({ onSelectCategory }) 
 
                 <div style={{ 
                     display: 'grid', 
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, ), 1fr))', 
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', 
                     gap: '1.25rem' 
                 }}>
                     {categories.map((cat) => {

@@ -96,7 +96,7 @@ export const CategoryServicesModal: React.FC<CategoryServicesModalProps> = ({ ca
                         No services matching "{searchFilter}" under {category.name}.
                     </div>
                 ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, ), 1fr))', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
                         {filteredServices.map((srv) => (
                             <div
                                 key={srv.id}

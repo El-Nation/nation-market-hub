@@ -551,6 +551,8 @@ export const SecuritySettingsModal: React.FC<SecuritySettingsModalProps> = ({
                 border: twoFactorActive ? '1px solid #a7f3d0' : '1px solid #e2e8f0',
                 background: twoFactorActive ? '#ecfdf5' : '#f8fafc',
                 display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
                 alignItems: 'center',
                 justifyContent: 'space-between',
               }}>

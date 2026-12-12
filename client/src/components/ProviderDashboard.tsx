@@ -169,17 +169,16 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
     };
 
     return (
-        <div style={{ padding: '2rem 0', minHeight: 'calc(100vh - 180px)', background: '#f8fafc' }}>
-            <div className="container">
+        <div style={{ minHeight: 'calc(100vh - 180px)', background: '#f8fafc' }}>
+            <div className="dashboard-container">
                 {/* Header Card */}
-                <div className="glass-panel" style={{ padding: '2rem', background: '#ffffff', border: '1px solid #cbd5e1', marginBottom: '2rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
-                            <div
-                                style={{ position: 'relative', cursor: 'pointer' }}
-                                onClick={() => setIsAvatarModalOpen(true)}
-                                title="Click to change profile picture"
-                            >
+                <div className="glass-panel dashboard-header-card">
+                    <div className="dashboard-profile-row">
+                        <div
+                            style={{ position: 'relative', cursor: 'pointer', flexShrink: 0 }}
+                            onClick={() => setIsAvatarModalOpen(true)}
+                            title="Click to change profile picture"
+                        >
                                 <img
                                     src={providerAvatar || provider.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                                     alt={provider.full_name}
@@ -207,9 +206,9 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                                     <Camera size={14} />
                                 </div>
                             </div>
-                            <div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                    <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a' }}>{provider.business_name || provider.full_name}</h1>
+                            <div className="dashboard-profile-text">
+                                <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 0.75rem' }}>
+                                    <h1 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.6rem)', fontWeight: 800, color: '#0f172a', wordBreak: 'break-word' }}>{provider.business_name || provider.full_name}</h1>
                                     <span
                                         style={{
                                             background: provider.status === 'approved' ? '#dcfce7' : '#fef3c7',
@@ -218,38 +217,39 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                                             borderRadius: '20px',
                                             fontSize: '0.8rem',
                                             fontWeight: 700,
-                                            display: 'flex',
+                                            display: 'inline-flex',
                                             alignItems: 'center',
                                             gap: '0.3rem',
+                                            whiteSpace: 'nowrap',
                                         }}
                                     >
                                         <ShieldCheck size={14} />
                                         {provider.status === 'approved' ? 'Verified Provider' : 'Pending Review'}
                                     </span>
                                 </div>
-                                <p style={{ color: '#64748b', fontSize: '0.925rem', marginTop: '0.25rem' }}>
+                                <p style={{ color: '#64748b', fontSize: '0.925rem', marginTop: '0.25rem', wordBreak: 'break-word' }}>
                                     {provider.category_name} • Registered as {provider.full_name}
                                 </p>
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginTop: '0.6rem', fontSize: '0.875rem', color: '#475569' }}>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                        <MapPin size={15} style={{ color: '#0284c7' }} /> {provider.location}
+                                <div className="dashboard-profile-meta">
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                        <MapPin size={15} style={{ color: '#0284c7', flexShrink: 0 }} /> {provider.location}
                                     </span>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                        <Award size={15} style={{ color: '#0284c7' }} /> {provider.experience_years} Years Experience
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                        <Award size={15} style={{ color: '#0284c7', flexShrink: 0 }} /> {provider.experience_years} Years Experience
                                     </span>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                        <Star size={15} fill="#d97706" color="#d97706" /> {provider.rating} Rating
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                        <Star size={15} fill="#d97706" color="#d97706" style={{ flexShrink: 0 }} /> {provider.rating} Rating
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                        <div className="dashboard-actions">
                             <NotificationBell userType="provider" userId={provider.id} />
                             <button
                                 className="btn-secondary"
                                 onClick={() => setIsSecurityModalOpen(true)}
-                                style={{ padding: '0.7rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0284c7', fontSize: '0.9rem' }}
+                                style={{ padding: '0.65rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0284c7', fontSize: '0.9rem' }}
                                 title="Password & Security Settings"
                             >
                                 <Shield size={16} />
@@ -258,7 +258,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                             <button
                                 className="btn-secondary"
                                 onClick={fetchEnquiries}
-                                style={{ padding: '0.7rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}
+                                style={{ padding: '0.65rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}
                             >
                                 <RefreshCw size={16} />
                                 Refresh Inbox
@@ -266,20 +266,20 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                             <button
                                 className="btn-secondary"
                                 onClick={onLogout}
-                                style={{ padding: '0.7rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#b91c1c', borderColor: '#fca5a5', fontSize: '0.9rem' }}
+                                style={{ padding: '0.65rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#b91c1c', borderColor: '#fca5a5', fontSize: '0.9rem' }}
                             >
                                 <LogOut size={16} />
                                 Sign Out
                             </button>
                         </div>
                     </div>
-                </div>
 
                 {/* Navigation Tab Bar */}
                 <div
                     style={{
                         display: 'flex',
-                        gap: '0.75rem',
+                        flexWrap: 'wrap',
+                        gap: '0.6rem',
                         marginBottom: '1.75rem',
                         borderBottom: '2px solid #e2e8f0',
                         paddingBottom: '0.5rem',
@@ -334,9 +334,9 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                 {activeTab === 'analytics' ? <ProviderAnalytics providerId={provider.id} /> : <div>
                         {/* Status Alert if Pending */}
                         {provider.status === 'pending' && (
-                            <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '12px', padding: '1.25rem', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                            <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '12px', padding: '1.25rem', marginBottom: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
                                 <Clock size={28} style={{ color: '#d97706', flexShrink: 0 }} />
-                                <div>
+                                <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                                     <h4 style={{ color: '#b45309', fontWeight: 700, fontSize: '1rem' }}>Profile Moderation Under Review</h4>
                                     <p style={{ color: '#78350f', fontSize: '0.88rem', marginTop: '0.2rem' }}>
                                         Your provider profile has been submitted and is currently being reviewed by administrators. Once approved, your services will be listed publicly on the marketplace.
@@ -346,7 +346,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                         )}
 
                 {/* Dashboard Stats */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+                <div className="dashboard-stats-grid">
                     <div className="glass-panel" style={{ padding: '1.25rem', background: '#ffffff', border: '1px solid #cbd5e1', boxShadow: '0 2px 4px rgba(0,0,0,0.03)' }}>
                         <div style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 600 }}>Total Customer Enquiries</div>
                         <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', marginTop: '0.25rem' }}>{enquiries.length}</div>
@@ -366,17 +366,17 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                 </div>
 
                 {/* Customer Enquiries Inbox */}
-                <div className="glass-panel" style={{ padding: '2rem', background: '#ffffff', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+                <div className="glass-panel dashboard-section-card">
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
-                        <div>
-                            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>Customer Service Requests</h2>
+                        <div style={{ minWidth: 0 }}>
+                            <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>Customer Service Requests</h2>
                             <p style={{ color: '#64748b', fontSize: '0.88rem', marginTop: '0.2rem' }}>
                                 Manage incoming client leads and track project status in real-time.
                             </p>
                         </div>
 
                         {/* Filter Tabs */}
-                        <div style={{ display: 'flex', gap: '0.5rem', background: '#f1f5f9', padding: '0.3rem', borderRadius: '8px' }}>
+                        <div className="filter-tabs">
                             {['all', 'pending', 'contacted', 'completed', 'cancelled'].map((tab) => (
                                 <button
                                     key={tab}
@@ -432,42 +432,42 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                                         }}
                                     >
                                         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start' }}>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0, flex: '1 1 260px' }}>
                                                 {item.customer_avatar ? (
                                                     <img
                                                         src={item.customer_avatar}
                                                         alt={item.customer_name || 'Customer'}
-                                                        style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }}
+                                                        style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
                                                     />
                                                 ) : (
-                                                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#f1f5f9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.1rem' }}>
+                                                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#f1f5f9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.1rem', flexShrink: 0 }}>
                                                         {item.customer_name ? item.customer_name.charAt(0).toUpperCase() : 'C'}
                                                     </div>
                                                 )}
-                                                <div>
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                                        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>{item.customer_name}</h3>
-                                                        <span style={{ background: statusInfo.bg, color: statusInfo.color, padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700 }}>
+                                                <div style={{ minWidth: 0, flex: 1 }}>
+                                                    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 0.75rem' }}>
+                                                        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', margin: 0, wordBreak: 'break-word' }}>{item.customer_name}</h3>
+                                                        <span style={{ background: statusInfo.bg, color: statusInfo.color, padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
                                                             {statusInfo.label}
                                                         </span>
                                                     </div>
-                                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.4rem', fontSize: '0.875rem', color: '#475569' }}>
-                                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                                        <Phone size={14} style={{ color: '#0284c7' }} />
+                                                <div className="dashboard-profile-meta" style={{ marginTop: '0.4rem', fontSize: '0.85rem', color: '#475569' }}>
+                                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                                        <Phone size={14} style={{ color: '#0284c7', flexShrink: 0 }} />
                                                         {item.customer_phone}
                                                     </span>
                                                     {item.customer_email && (
-                                                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                                            <Mail size={14} style={{ color: '#0284c7' }} />
+                                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', minWidth: 0 }}>
+                                                            <Mail size={14} style={{ color: '#0284c7', flexShrink: 0 }} />
                                                             {item.customer_email}
                                                         </span>
                                                     )}
-                                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                                        <MapPin size={14} style={{ color: '#0284c7' }} />
+                                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                                        <MapPin size={14} style={{ color: '#0284c7', flexShrink: 0 }} />
                                                         {item.location}
                                                     </span>
-                                                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#94a3b8' }}>
-                                                        <Clock size={14} />
+                                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#94a3b8' }}>
+                                                        <Clock size={14} style={{ flexShrink: 0 }} />
                                                         {new Date(item.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                                     </span>
                                                 </div>
@@ -475,7 +475,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                                             </div>
 
                                             {/* Quick Actions & Status Control */}
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                            <div className="enquiry-actions">
                                                 <button
                                                     onClick={() => setChatModalState({
                                                         isOpen: true,
@@ -517,7 +517,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ provider, 
                                             </div>
                                         </div>
 
-                                        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem', fontSize: '0.9rem', color: '#334155', lineHeight: 1.5 }}>
+                                        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem', fontSize: '0.9rem', color: '#334155', lineHeight: 1.5, overflowWrap: 'anywhere' }}>
                                             <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.2rem', fontSize: '0.825rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                 Service Description
                                             </strong>
